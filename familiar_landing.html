@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Familiar — Patient tech help for the people you love</title>
+<meta name="description" content="A monthly service that keeps your parents safe online, helps them get more from their phone, and stops the 9pm panic calls. For adult children of parents 60+." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #FBF7F1;
+    --bg-alt: #F4EDE2;
+    --ink: #1A2540;
+    --ink-soft: #4A5468;
+    --line: #E5DCC9;
+    --accent: #C25E47;          /* warm terracotta */
+    --accent-dark: #A14A36;
+    --sage: #6B8E7F;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); margin: 0 0 1rem; }
+  h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.25rem; margin: 0 0 .5rem; font-weight: 600; }
+  p  { margin: 0 0 1rem; color: var(--ink-soft); }
+  a  { color: var(--accent-dark); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+  .small { font-size: .9rem; color: var(--ink-soft); }
+
+  /* Nav */
+  .nav {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .logo {
+    font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.35rem; color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+  .nav-links a { color: var(--ink); font-size: .95rem; font-weight: 500; }
+  .nav-links a:hover { color: var(--accent-dark); text-decoration: none; }
+  .nav-cta {
+    background: var(--ink); color: var(--bg) !important;
+    padding: .55rem 1rem; border-radius: 999px; font-size: .9rem; font-weight: 600;
+  }
+  .nav-cta:hover { background: var(--accent); text-decoration: none; }
+  @media (max-width: 700px) {
+    .nav-links a:not(.nav-cta) { display: none; }
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: .9rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    border: 0;
+    cursor: pointer;
+    transition: transform .08s ease, background .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); text-decoration: none; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); color: #fff; }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--bg); }
+
+  /* Hero */
+  .hero {
+    padding: 4.5rem 0 3.5rem;
+    background:
+      radial-gradient(60% 80% at 80% 0%, #F4DCC9 0%, transparent 60%),
+      radial-gradient(50% 60% at 0% 100%, #E5E8DD 0%, transparent 55%),
+      var(--bg);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: .85rem; font-weight: 600;
+    color: var(--accent-dark);
+    background: rgba(194,94,71,0.08);
+    padding: .35rem .75rem;
+    border-radius: 999px;
+    margin-bottom: 1.25rem;
+    letter-spacing: .02em;
+  }
+  .hero p.lead {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    max-width: 32ch;
+    margin-bottom: 1.75rem;
+  }
+  .hero-cta-row { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+  .hero-trust { font-size: .85rem; color: var(--ink-soft); }
+  .hero-trust strong { color: var(--ink); font-weight: 600; }
+
+  .hero-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 1.75rem;
+    box-shadow: 0 30px 60px -30px rgba(26,37,64,0.18);
+  }
+  .hero-card h3 { font-family: 'Inter', sans-serif; font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-soft); font-weight: 600; margin-bottom: 1.25rem; }
+  .hero-card .scenario {
+    border-left: 3px solid var(--accent);
+    padding: .25rem 0 .25rem 1rem;
+    margin-bottom: 1.25rem;
+    font-size: .98rem;
+    color: var(--ink);
+  }
+  .hero-card .scenario span { color: var(--ink-soft); display: block; margin-top: .25rem; font-size: .9rem; }
+
+  @media (max-width: 800px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+    .hero { padding: 3rem 0 2.5rem; }
+  }
+
+  /* Section spacing */
+  section { padding: 4.5rem 0; }
+  .section-eyebrow {
+    text-align: center;
+    font-size: .85rem; font-weight: 600;
+    color: var(--accent-dark);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    margin-bottom: .75rem;
+  }
+  .section-title { text-align: center; max-width: 22ch; margin: 0 auto 3rem; }
+
+  /* What we do — 3 up */
+  .threeup { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .threeup .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 2rem 1.75rem;
+  }
+  .threeup .card h3 { color: var(--ink); margin-bottom: .65rem; }
+  .threeup .num {
+    font-family: 'Fraunces', serif; font-size: 2.2rem; color: var(--accent);
+    line-height: 1; margin-bottom: 1rem; font-weight: 500;
+  }
+  @media (max-width: 800px) { .threeup { grid-template-columns: 1fr; } }
+
+  /* How it works */
+  .how {
+    background: var(--bg-alt);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .steps {
+    counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 2rem;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .step {
+    counter-increment: step;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .step::before {
+    content: counter(step, decimal-leading-zero);
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+  .step h3 { margin-bottom: .25rem; font-family: 'Inter', sans-serif; font-size: 1rem; }
+  .step p { margin: 0; font-size: .95rem; }
+  @media (max-width: 800px) { .steps { grid-template-columns: 1fr; } }
+
+  /* Pricing */
+  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .price-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 2rem 1.75rem;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .price-card.featured { border-color: var(--accent); box-shadow: 0 30px 60px -30px rgba(194,94,71,0.35); }
+  .price-card .badge {
+    position: absolute; top: -12px; left: 1.5rem;
+    background: var(--accent); color: #fff;
+    font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    padding: .25rem .75rem; border-radius: 999px;
+  }
+  .price-card h3 { margin-bottom: .25rem; font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 500; }
+  .price-card .who { color: var(--ink-soft); font-size: .92rem; margin-bottom: 1.5rem; }
+  .price-card .amount { font-family: 'Fraunces', serif; font-size: 2.6rem; color: var(--ink); line-height: 1; }
+  .price-card .amount span { font-family: 'Inter', sans-serif; font-size: 1rem; color: var(--ink-soft); font-weight: 500; }
+  .price-card .setup { font-size: .85rem; color: var(--ink-soft); margin-top: .5rem; margin-bottom: 1.5rem; }
+  .price-card ul { list-style: none; padding: 0; margin: 0 0 1.75rem; flex: 1; }
+  .price-card li { padding: .5rem 0; border-top: 1px solid var(--line); font-size: .95rem; color: var(--ink); }
+  .price-card li:first-child { border-top: 0; }
+  .price-card .btn { align-self: stretch; text-align: center; }
+  @media (max-width: 900px) { .pricing { grid-template-columns: 1fr; } }
+
+  /* Wont-do */
+  .wontdo {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .wontdo h2 { color: #fff; }
+  .wontdo .section-eyebrow { color: #E8B49E; }
+  .wontdo p { color: #C8CFDC; }
+  .wontdo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem 3rem; max-width: 880px; margin: 0 auto; }
+  .wontdo-item { padding: 1rem 0; border-top: 1px solid rgba(255,255,255,0.12); }
+  .wontdo-item h3 { color: #fff; margin-bottom: .35rem; font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 500; }
+  .wontdo-item p { margin: 0; font-size: .95rem; }
+  @media (max-width: 800px) { .wontdo-grid { grid-template-columns: 1fr; } }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: center; }
+  .about-portrait {
+    aspect-ratio: 4/5;
+    border-radius: 18px;
+    background:
+      radial-gradient(60% 60% at 50% 30%, #F4DCC9 0%, transparent 60%),
+      linear-gradient(160deg, #E5E8DD 0%, #C9D6CB 100%);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-portrait::after {
+    content: "Your photo here";
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(26,37,64,0.35);
+    font-family: 'Fraunces', serif; font-size: 1rem;
+  }
+  @media (max-width: 800px) { .about-grid { grid-template-columns: 1fr; } }
+
+  /* FAQ */
+  .faq { max-width: 760px; margin: 0 auto; }
+  details {
+    border-bottom: 1px solid var(--line);
+    padding: 1.25rem 0;
+  }
+  details summary {
+    cursor: pointer;
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--ink);
+    list-style: none;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after {
+    content: "+";
+    font-family: 'Inter', sans-serif;
+    color: var(--accent);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+    transition: transform .2s ease;
+  }
+  details[open] summary::after { content: "−"; }
+  details p { margin: .75rem 0 0; font-size: .98rem; }
+
+  /* Final CTA */
+  .final-cta {
+    text-align: center;
+    background:
+      radial-gradient(60% 80% at 50% 0%, #F4DCC9 0%, transparent 60%),
+      var(--bg);
+    border-top: 1px solid var(--line);
+  }
+  .final-cta h2 { max-width: 22ch; margin: 0 auto 1rem; }
+  .final-cta p { max-width: 50ch; margin: 0 auto 2rem; }
+
+  /* Footer */
+  footer {
+    background: var(--bg-alt);
+    border-top: 1px solid var(--line);
+    padding: 2.5rem 0;
+    font-size: .9rem;
+    color: var(--ink-soft);
+  }
+  .footer-inner {
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center;
+  }
+  footer a { color: var(--ink-soft); }
+  footer a:hover { color: var(--accent-dark); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="logo" aria-label="Familiar home">Familiar<span>.</span></a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#book" class="nav-cta">Book a call</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-eyebrow">For adult children of parents 60+</span>
+      <h1>Stop being Mom's IT guy. Start being her son again.</h1>
+      <p class="lead">A patient, monthly service that keeps your parents safe online, helps them get more from their phone, and answers the texts you keep getting at 9pm.</p>
+      <div class="hero-cta-row">
+        <a href="#book" class="btn btn-primary">Book a free 15-min call →</a>
+        <a href="#how" class="btn btn-ghost">See how it works</a>
+      </div>
+      <p class="hero-trust"><strong>No contracts.</strong> Cancel anytime. <strong>Remote</strong>, US-based, real humans.</p>
+    </div>
+    <aside class="hero-card" aria-label="Sample situations we handle">
+      <h3>Sound Familiar?</h3>
+      <div class="scenario">"Dad just got a call from 'the IRS' asking for gift cards."<span>We'd flag it before he paid, walk him through next steps, and tighten his caller ID rules so it doesn't happen again.</span></div>
+      <div class="scenario">"Mom can't figure out how to send photos to the family group."<span>That's the next monthly check-in. One micro-skill at a time, at her pace.</span></div>
+      <div class="scenario">"Their iCloud is full and Mom can't take a photo."<span>15 minutes on a screen-share. We sort it. You stay out of it.</span></div>
+    </aside>
+  </div>
+</header>
+
+<!-- WHAT WE DO -->
+<section>
+  <div class="wrap">
+    <div class="section-eyebrow">What you actually get</div>
+    <h2 class="section-title">Three jobs we do every single month</h2>
+    <div class="threeup">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Stop the scams</h3>
+        <p>Real-time scam check via text. Email, call and message filtering tuned per person. Family alert if a high-risk pattern fires.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Build the skill</h3>
+        <p>One scheduled 30-minute video call a month. One small new thing each time, taught at their pace. Twelve real wins a year.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Be there at 2pm</h3>
+        <p>One number, one human. Phone, text, or screen-share. Inside an hour during business hours. Nothing dropped on you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="how">
+  <div class="wrap">
+    <div class="section-eyebrow">How it works</div>
+    <h2 class="section-title">Five steps, then it just runs.</h2>
+    <div class="steps">
+      <div class="step">
+        <div>
+          <h3>A 15-minute call with you</h3>
+          <p>You, the adult child. We learn the situation, agree we're a fit, you decide.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Onboarding (remote, ~2 hours)</h3>
+          <p>Device audit, scam-proofing, password setup, and a one-page cheat sheet for them.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Monthly check-in</h3>
+          <p>Same time each month, same person. We review the month and teach one new skill.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>On-demand help in between</h3>
+          <p>They text or call. We respond inside an hour. You hear about it only if you should.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Annual tune-up & report</h3>
+          <p>What changed, what's safer, what's next. Sent to you and them.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-eyebrow">Pricing</div>
+    <h2 class="section-title">Three plans. Most parents fit Standard.</h2>
+    <div class="pricing">
+      <article class="price-card">
+        <h3>Lite</h3>
+        <p class="who">Parents 60–72 who are tech-confident and want to do more — not just stay safe.</p>
+        <div class="amount">$29<span>/month</span></div>
+        <p class="setup">+ $49 one-time setup</p>
+        <ul>
+          <li>Quarterly video check-in</li>
+          <li>Scam-check by text, weekday hours</li>
+          <li>Email + call filter setup</li>
+          <li>Annual tune-up</li>
+        </ul>
+        <a href="#book" class="btn btn-ghost">Book a call</a>
+      </article>
+      <article class="price-card featured">
+        <span class="badge">Most popular</span>
+        <h3>Standard</h3>
+        <p class="who">Cautious tech users 70–80. The full service. Where most families land.</p>
+        <div class="amount">$59<span>/month</span></div>
+        <p class="setup">+ $99 one-time setup</p>
+        <ul>
+          <li>Monthly 30-min video check-in</li>
+          <li>On-demand phone, text, screen-share</li>
+          <li>Real-time scam check + family alerts</li>
+          <li>Password manager setup &amp; review</li>
+          <li>Annual tune-up &amp; report</li>
+        </ul>
+        <a href="#book" class="btn btn-primary">Book a call</a>
+      </article>
+      <article class="price-card">
+        <h3>Plus</h3>
+        <p class="who">Parents 80+ or anyone who needs more frequent, hands-on help.</p>
+        <div class="amount">$129<span>/month</span></div>
+        <p class="setup">+ $199 one-time setup</p>
+        <ul>
+          <li>Two video check-ins a month</li>
+          <li>Priority response (within 30 min)</li>
+          <li>Everything in Standard</li>
+          <li>Quarterly family review call</li>
+        </ul>
+        <a href="#book" class="btn btn-ghost">Book a call</a>
+      </article>
+    </div>
+    <p class="small" style="text-align:center; margin-top: 2rem;">Family group plans (two parents) are +50%. Discounts for referrals — ask us.</p>
+  </div>
+</section>
+
+<!-- WON'T DO -->
+<section class="wontdo">
+  <div class="wrap">
+    <div class="section-eyebrow">Five things we won't do</div>
+    <h2 class="section-title" style="color:#fff;">What we promise <em>not</em> to be.</h2>
+    <div class="wontdo-grid">
+      <div class="wontdo-item">
+        <h3>We will never touch your parent's banking.</h3>
+        <p>If money is involved, we hand off — every time — to the number on the back of their card. That bright line keeps them safe.</p>
+      </div>
+      <div class="wontdo-item">
+        <h3>We won't promise we'll catch every scam.</h3>
+        <p>No one can — and the people who say so are lying. We make a successful scam ten times harder. That is real, and it is honest.</p>
+      </div>
+      <div class="wontdo-item">
+        <h3>We won't sell hardware or upgrades.</h3>
+        <p>We have no incentive to make you spend a dollar with anyone. Our advice is the product.</p>
+      </div>
+      <div class="wontdo-item">
+        <h3>We won't watch your parent's screen.</h3>
+        <p>Concierge, not surveillance. The senior is the user; consent is signed at onboarding; they control what you see.</p>
+      </div>
+      <div class="wontdo-item">
+        <h3>We won't run a 24/7 hotline.</h3>
+        <p>Boundaries protect quality. Business hours, next-morning otherwise — and a real human, every time.</p>
+      </div>
+      <div class="wontdo-item">
+        <h3>We won't lock you in.</h3>
+        <p>Month-to-month, cancel anytime, full handover document on the way out. Stay because it's working, not because you're trapped.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div class="wrap about-grid">
+    <div class="about-portrait" aria-hidden="true"></div>
+    <div>
+      <div class="section-eyebrow" style="text-align:left;">About</div>
+      <h2 style="text-align:left; max-width: none; margin-bottom: 1.25rem;">A smaller, slower, more patient kind of tech help.</h2>
+      <p>Hi — I'm <strong>[Your Name]</strong>. I ran a tech support business for fifteen years. I'm rebuilding it because the old version was for everyone, and the people who needed it most — my parents' generation — got the worst version of it.</p>
+      <p>Familiar is built for people 60+ and the families who love them. It is deliberately small. We work with one person at a time, on their terms, at their pace. No queues, no scripts, no offshore handoffs.</p>
+      <p>If you're tired of being your parents' help desk, I'd like to take it from here.</p>
+      <a href="#book" class="btn btn-primary" style="margin-top: 1rem;">Book a 15-min call →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-eyebrow">FAQ</div>
+    <h2 class="section-title">Common questions, plainly answered.</h2>
+    <div class="faq">
+      <details>
+        <summary>Is this only for older people who struggle with tech?</summary>
+        <p>No. Many of our customers are in their 60s and tech-confident — they just want to do more with their phone, not survive it. Plans scale from light coaching to full white-glove care.</p>
+      </details>
+      <details>
+        <summary>What if my parent doesn't want to be monitored?</summary>
+        <p>They aren't. We are concierge, not surveillance. The senior controls what is shared with family. Consent is signed at onboarding and can be changed any time.</p>
+      </details>
+      <details>
+        <summary>What if my parent gets scammed anyway?</summary>
+        <p>We help triage immediately, walk them through reporting to bank, police and the FTC, and update their setup so it cannot recur the same way. We do not offer a guarantee — anyone who promises one is lying. We do dramatically reduce the surface area.</p>
+      </details>
+      <details>
+        <summary>Do you do this in person?</summary>
+        <p>We are remote-only by default. For onboarding edge cases we can arrange a vetted local technician for an additional fee.</p>
+      </details>
+      <details>
+        <summary>Who pays — the parent or me?</summary>
+        <p>Most often the adult child. We bill one card on a monthly subscription. The senior never sees a charge unless they want to.</p>
+      </details>
+      <details>
+        <summary>What happens if my parent moves into assisted living, or passes?</summary>
+        <p>We pause or close the account, and we provide a full digital legacy handover — passwords, accounts, recovery contacts — to the family. No charge.</p>
+      </details>
+      <details>
+        <summary>Can I cancel anytime?</summary>
+        <p>Yes. No contracts. We will provide a one-page handover document covering accounts, passwords and devices when you go.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="book" class="final-cta">
+  <div class="wrap">
+    <h2>Take a quiet half-hour off your shoulders.</h2>
+    <p>Book a free 15-minute call. We'll talk about your parent, your situation, and whether Familiar is the right fit. No pitch, no pressure.</p>
+    <a href="https://cal.com/your-handle/intro" class="btn btn-primary" target="_blank" rel="noopener">Book a free 15-min call →</a>
+    <p class="small" style="margin-top: 1.25rem;">Or email <a href="mailto:hello@familiar.example">hello@familiar.example</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap footer-inner">
+    <div>© <span id="yr"></span> Familiar. Made for the people you love.</div>
+    <div>
+      <a href="#">Privacy</a>&nbsp;·&nbsp;
+      <a href="#">Terms</a>&nbsp;·&nbsp;
+      <a href="mailto:hello@familiar.example">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
